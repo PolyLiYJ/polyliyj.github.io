@@ -7,12 +7,18 @@
 <div itemscope itemtype="http://schema.org/Person">
   <div>
     <div class="author__avatar">
-      {% if author.avatar contains "://" %}
-        <img src="{{ author.avatar }}" alt="{{ author.name }}">
-      {% else %}
-        <img src="{{ author.avatar | prepend: "/images/" | prepend: base_path }}" class="author__avatar" alt="{{ author.name }}">
-      {% endif %}
+      <button type="button" class="author__avatar-zoom" aria-label="Enlarge profile photo" aria-haspopup="dialog">
+        {% if author.avatar contains "://" %}
+          <img src="{{ author.avatar }}" alt="{{ author.name }}">
+        {% else %}
+          <img src="{{ author.avatar | prepend: "/images/" | prepend: base_path }}" class="author__avatar" alt="{{ author.name }}">
+        {% endif %}
+      </button>
     </div>
+    <dialog class="author__avatar-dialog" aria-label="Enlarged profile photo">
+      <button type="button" class="author__avatar-close" aria-label="Close enlarged photo">&times;</button>
+      <img class="author__avatar-large" alt="{{ author.name }}">
+    </dialog>
 
     <div class="author__content">
       <h3 class="author__name">{{ author.name }}</h3>
@@ -159,3 +165,30 @@
     </div>
   </div>
 </div>
+
+<style>
+.author__avatar-zoom{display:block;width:100%;padding:0;border:0;border-radius:50%;background:transparent;line-height:0;cursor:zoom-in}
+.author__avatar-zoom:focus-visible,.author__avatar-close:focus-visible{outline:3px solid #2763a5;outline-offset:4px}
+.author__avatar-dialog{position:fixed;inset:0;max-width:min(92vw,900px);max-height:92vh;margin:auto;padding:0;border:0;background:transparent;overflow:visible}
+.author__avatar-dialog::backdrop{background:rgba(13,25,42,.82)}
+.author__avatar-large{display:block;max-width:92vw;max-height:88vh;width:auto;height:auto;margin:auto;border-radius:12px;object-fit:contain;box-shadow:0 18px 60px rgba(0,0,0,.4)}
+.author__avatar-close{position:absolute;top:-.8rem;right:-.8rem;z-index:1;width:2.4rem;height:2.4rem;border:2px solid white;border-radius:50%;color:#172b4d;background:white;font-size:1.5rem;line-height:1;cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+@media(max-width:520px){.author__avatar-close{top:-.6rem;right:-.2rem}}
+</style>
+<script>
+(function(){
+  var trigger=document.querySelector(".author__avatar-zoom");
+  var dialog=document.querySelector(".author__avatar-dialog");
+  if(!trigger||!dialog||typeof dialog.showModal!=="function")return;
+  var preview=dialog.querySelector(".author__avatar-large");
+  var closeButton=dialog.querySelector(".author__avatar-close");
+  trigger.addEventListener("click",function(){
+    preview.src=trigger.querySelector("img").currentSrc||trigger.querySelector("img").src;
+    dialog.showModal();
+    closeButton.focus();
+  });
+  closeButton.addEventListener("click",function(){dialog.close()});
+  dialog.addEventListener("click",function(event){if(event.target===dialog)dialog.close()});
+  dialog.addEventListener("close",function(){trigger.focus()});
+})();
+</script>
