@@ -313,3 +313,73 @@ b, i, strong, em, blockquote, p, q, span, figure, img, h1, h2, header, input, a,
   -webkit-transition: $global-transition;
   transition: $global-transition;
 }
+
+/* Clickable profile avatar lightbox */
+.author__avatar-zoom {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  line-height: 0;
+  cursor: zoom-in;
+}
+
+.author__avatar-zoom:focus-visible,
+.author__avatar-close:focus-visible {
+  outline: 3px solid #2763a5;
+  outline-offset: 4px;
+}
+
+.author__avatar-dialog {
+  position: fixed;
+  inset: 0;
+  max-width: min(92vw, 900px);
+  max-height: 92vh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.author__avatar-dialog::backdrop {
+  background: rgba(13, 25, 42, 0.82);
+}
+
+.author__avatar-large {
+  display: block;
+  max-width: 92vw;
+  max-height: 88vh;
+  width: auto;
+  height: auto;
+  margin: auto;
+  border-radius: 12px;
+  object-fit: contain;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.4);
+}
+
+.author__avatar-close {
+  position: absolute;
+  top: -0.8rem;
+  right: -0.8rem;
+  z-index: 1;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  color: #172b4d;
+  background: #fff;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+
+@media (max-width: 520px) {
+  .author__avatar-close {
+    top: -0.6rem;
+    right: -0.2rem;
+  }
+}
